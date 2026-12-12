@@ -8,23 +8,6 @@ A beginner-friendly educational prototype that classifies an uploaded PCB image 
 - Internet connection for the first MobileNetV2 ImageNet weights download
 - VS Code or another terminal/editor
 
-## 2. Project structure
-
-```text
-pcb_defect_detector/
-├── app.py
-├── train.py
-├── requirements.txt
-├── README.md
-├── dataset/
-│   ├── Defective/
-│   └── Non_Defective/
-└── model/                 # created after training
-    ├── pcb_model.keras
-    ├── class_names.json
-    └── metrics.json
-```
-
 Put multiple labelled PCB images in each class folder. Use JPG, JPEG or PNG images. Aim for at least 50–100 images per class for an initial experiment; more diverse, correctly labelled images are better. Avoid near-duplicate images across the training/validation split.
 
 ## 3. Dataset
@@ -87,10 +70,6 @@ Streamlit will print a local URL, usually http://localhost:8501. Open it in your
 - Record the validation accuracy and confusion matrix.
 - Check false negatives carefully: a defective board predicted as non-defective is especially important in quality inspection.
 - If possible, keep a separate test folder that is never used for training or tuning.
-
-## 8. Model explanation for viva
-
-"We developed a binary PCB image-classification prototype using transfer learning. MobileNetV2, pretrained on ImageNet, is used as a convolutional feature extractor. The PCB images are resized to 224 by 224 pixels and preprocessed using the MobileNetV2 preprocessing function. We freeze the pretrained base and train a new classification head with global average pooling, dropout and a sigmoid output. The model predicts one of two image-level classes: defective or non-defective. We evaluate it using a held-out validation split, accuracy, a confusion matrix and a classification report."
 
 ## 9. Limitations
 
